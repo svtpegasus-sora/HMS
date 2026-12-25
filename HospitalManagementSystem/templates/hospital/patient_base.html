@@ -276,7 +276,7 @@
   <nav class="menu" tabindex="0">
     <div class="smartphone-menu-trigger"></div>
     <header class="avatar">
-      <img src="{% static patient.profile_pic.url %}" alt="Profile Pic" />
+      <img src="{{ patient.pic_url }}" alt="Profile Pic" />
       <br><br>
       <h6>Patient</h6>
       <h2>{{request.user.first_name}}</h2>
@@ -298,7 +298,7 @@
         <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
           <div class="navbar-nav" style=" margin-left: 90%;">
 
-            <a href="/logout" class="nav-item nav-link">Logout</a>
+            <form method="post" action="/logout">{% csrf_token %}<button type="submit" class="btn btn-link nav-link">Logout</button></form>
           </div>
         </div>
       </nav>

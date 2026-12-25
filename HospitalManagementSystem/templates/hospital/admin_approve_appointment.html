@@ -41,9 +41,9 @@
         <td> {{a.doctorName}}</td>
         <td>{{a.patientName}}</td>
         <td>{{a.description}}</td>
-        <td>{{a.appointmentDate}}</td>
-        <td><a class="btn btn-primary btn-xs" href="{% url 'approve-appointment' a.id  %}"><span class="glyphicon glyphicon-ok"></span></a></td>
-        <td><a class="btn btn-danger btn-xs" href="{% url 'reject-appointment' a.id  %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+        <td>{{a.appointmentDate}} {{a.appointmentTime|time:'H:i'}}</td>
+        <td><form method="post" action="{% url 'approve-appointment' a.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary btn-xs" aria-label="Approve"><span class="glyphicon glyphicon-ok"></span></button></form></td>
+        <td><form method="post" action="{% url 'reject-appointment' a.id %}">{% csrf_token %}<button type="submit" class="btn btn-danger btn-xs" aria-label="Reject"><span class="glyphicon glyphicon-trash"></span></button></form></td>
       </tr>
       {% endfor %}
     </table>

@@ -1,4 +1,6 @@
-DROP SCHEMA IF EXISTS HMS;
+-- Database design for the CO2014 report. The web app does NOT use this file:
+-- its tables come from "python manage.py migrate". Run it on a separate MySQL server only.
+-- The original DROP SCHEMA was removed: on Windows and macOS, HMS and the app's database "hms" are the same.
 CREATE SCHEMA HMS;
 USE HMS;
 

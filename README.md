@@ -39,24 +39,33 @@ with connection.cursor() as cursor:
 
 ### Prerequisites
 
-- Python 3.x
-- MySQL Server
-- pip
+- Python 3.10+
+- MySQL 8.0.11+
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/svtleader/HMS.git
+git clone https://github.com/svtpegasus-sora/HMS.git
 cd HMS/HospitalManagementSystem
-
-# Install dependencies
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env       # then fill in DJANGO_SECRET_KEY and DB_PASSWORD
+```
 
-# Apply database migrations
+Create the database and its user in MySQL. The second grant is only for running the tests.
+
+```sql
+CREATE DATABASE hms CHARACTER SET utf8mb4;
+CREATE USER 'hms'@'localhost' IDENTIFIED BY '<the DB_PASSWORD from .env>';
+GRANT ALL ON hms.* TO 'hms'@'localhost';
+GRANT ALL ON test_hms.* TO 'hms'@'localhost';
+```
+
+```bash
 python manage.py migrate
-
-# Run the development server
+python manage.py createsuperuser   # the first admin: there is no public admin sign-up
+python manage.py test
 python manage.py runserver
 ```
 
