@@ -39,7 +39,7 @@
       <tr>
         <td> {{a.doctorName}}</td>
         <td>{{a.description}}</td>
-        <td>{{a.appointmentDate}}</td>
+        <td>{{a.appointmentDate}} {{a.appointmentTime|time:'H:i'}}</td>
         {%if a.status%}
         <td> <span class="label label-primary">Confirmed</span></td>
         {% else %}

@@ -1,0 +1,6 @@
+Django==5.2.20
+django-widget-tweaks==1.7.0
+mysqlclient==2.3.2
+Pillow==13.0.0
+python-dotenv==1.2.4
+xhtml2pdf==0.2.29

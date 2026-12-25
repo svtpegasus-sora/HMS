@@ -4,6 +4,7 @@
 
 <head>
   <meta charset="utf-8">
+  <style>* { font-family: DejaVuSans; }</style>
   <style>
     @page {
       size: A4;
@@ -26,7 +27,7 @@
       box-shadow: 0 0 10px rgba(0, 0, 0, .15);
       font-size: 16px;
       line-height: 24px;
-      font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+      font-family: DejaVuSans;
       color: #555;
     }
 
@@ -127,9 +128,9 @@
 
               <td>
 
-                Admit Date: {{admitDate}}<br>
-                Release Date: {{releaseDate}}<br>
-                Days Spent: {{daySpent}}
+                Admit Date: {{bill.admitDate}}<br>
+                Release Date: {{bill.releaseDate}}<br>
+                Days Spent: {{bill.daySpent}}
               </td>
             </tr>
           </table>
@@ -141,14 +142,14 @@
           <table>
             <tr>
               <td>
-                Patient Name : {{patientName}}<br>
-                Patient Contact : {{mobile}}<br>
-                Patient Addres : {{address}}<br>
+                Patient Name : {{bill.patientName}}<br>
+                Patient Contact : {{bill.mobile}}<br>
+                Patient Address : {{bill.address}}<br>
               </td>
 
               <td>
                 Doctor Name :<br>
-                {{assignedDoctorName}}<br>
+                {{bill.assignedDoctorName}}<br>
 
               </td>
             </tr>
@@ -163,7 +164,7 @@
             <tr>
               <td>
                 Disease and Symptoms :<br>
-                &nbsp &nbsp &nbsp &nbsp &nbsp {{symptoms}}
+                &nbsp &nbsp &nbsp &nbsp &nbsp {{bill.symptoms}}
               </td>
 
             </tr>
@@ -179,11 +180,11 @@
             <tr>
               <td>
                 Charges :<br><br>
-                Room Charge of {{daySpent}} Days : {{roomCharge}}<br>
-                Doctor Fee : {{doctorFee}}<br>
-                Medicine Cost : {{medicineCost}}<br>
-                Other Charge : {{OtherCharge}} <br><br>
-                &nbsp &nbsp &nbsp &nbsp &nbsp Total : {{total}}
+                Room Charge of {{bill.daySpent}} Days : {{bill.roomCharge}}<br>
+                Doctor Fee : {{bill.doctorFee}}<br>
+                Medicine Cost : {{bill.medicineCost}}<br>
+                Other Charge : {{bill.OtherCharge}} <br><br>
+                &nbsp &nbsp &nbsp &nbsp &nbsp Total : {{bill.total}}
               </td>
             </tr>
           </table>

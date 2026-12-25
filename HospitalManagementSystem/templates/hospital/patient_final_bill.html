@@ -123,9 +123,9 @@
 
             <td>
 
-              Admit Date: {{admitDate}}<br>
-              Release Date: {{todayDate}}<br>
-              Days Spent: {{day}}
+              Admit Date: {{bill.admitDate}}<br>
+              Release Date: {{bill.releaseDate}}<br>
+              Days Spent: {{bill.daySpent}}
             </td>
           </tr>
         </table>
@@ -137,14 +137,14 @@
         <table>
           <tr>
             <td>
-              Patient Name : {{name}}<br>
-              Patient Contact : {{mobile}}<br>
-              Patient Addres : {{address}}<br>
+              Patient Name : {{bill.patientName}}<br>
+              Patient Contact : {{bill.mobile}}<br>
+              Patient Address : {{bill.address}}<br>
             </td>
 
             <td>
               Doctor Name :<br>
-              {{assignedDoctorName}}<br>
+              {{bill.assignedDoctorName}}<br>
 
             </td>
           </tr>
@@ -164,7 +164,7 @@
 
     <tr class="details">
       <td>
-        {{symptoms}}
+        {{bill.symptoms}}
       </td>
     </tr>
     <tr class="heading">
@@ -179,11 +179,11 @@
 
     <tr class="item">
       <td>
-        Room Charge of {{day}} Days
+        Room Charge of {{bill.daySpent}} Days
       </td>
 
       <td>
-        {{roomCharge}}
+        {{bill.roomCharge}}
       </td>
     </tr>
 
@@ -193,7 +193,7 @@
       </td>
 
       <td>
-        {{doctorFee}}
+        {{bill.doctorFee}}
       </td>
     </tr>
 
@@ -203,7 +203,7 @@
       </td>
 
       <td>
-        {{medicineCost}}
+        {{bill.medicineCost}}
       </td>
     </tr>
 
@@ -213,7 +213,7 @@
       </td>
 
       <td>
-        {{OtherCharge}}
+        {{bill.OtherCharge}}
       </td>
     </tr>
 
@@ -221,7 +221,7 @@
       <td></td>
 
       <td>
-        Total : {{total}}
+        Total : {{bill.total}}
       </td>
     </tr>
 
@@ -229,7 +229,7 @@
 </div>
 <br><br>
 <div class="download">
-  <a style="background:red; width:500px;" href="{% url 'download-pdf' patientId  %}">Download</a>
+  <a style="background:red; width:500px;" href="{% url 'download-pdf' bill.patientId  %}">Download</a>
 </div>
 
 

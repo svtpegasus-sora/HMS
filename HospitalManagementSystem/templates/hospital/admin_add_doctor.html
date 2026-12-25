@@ -57,6 +57,7 @@
         <p>Add New Doctor To Hospital</p>
       </div>
       <div class="form-content">
+        {% include 'hospital/form_errors.html' with form=userForm %}{% include 'hospital/form_errors.html' with form=doctorForm %}
         <div class="row">
           <div class="col-md-6">
             <div class="form-group">

@@ -56,6 +56,7 @@
         <p>Book Appointment Details</p>
       </div>
       <div class="form-content">
+        {% include 'hospital/form_errors.html' with form=appointmentForm %}
         <div class="row">
           <div class="col-md-12">
             <div class="form-group">
@@ -63,6 +64,12 @@
             </div>
             <div class="form-group">
               {% render_field appointmentForm.doctorId class="form-control" placeholder="doctor" %}
+            </div>
+            <div class="form-group">
+              {% render_field appointmentForm.appointmentDate class="form-control" aria-label="Date" %}
+            </div>
+            <div class="form-group">
+              {% render_field appointmentForm.appointmentTime class="form-control" aria-label="Time" %}
             </div>
             <div class="form-group">
               {% render_field appointmentForm.patientId class="form-control" placeholder="patient" %}

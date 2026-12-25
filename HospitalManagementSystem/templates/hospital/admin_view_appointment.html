@@ -40,7 +40,7 @@
         <td> {{a.doctorName}}</td>
         <td>{{a.patientName}}</td>
         <td>{{a.description}}</td>
-        <td>{{a.appointmentDate}}</td>
+        <td>{{a.appointmentDate}} {{a.appointmentTime|time:'H:i'}}</td>
       </tr>
       {% endfor %}
     </table>
