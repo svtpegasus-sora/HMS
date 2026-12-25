@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.shortcuts import redirect, render
 
 from ..access import patient_required
@@ -24,7 +25,10 @@ def patient_dashboard_view(request):
 
 @patient_required
 def patient_appointment_view(request):
-    return render(request, 'hospital/patient_appointment.html')
+    return render(request, 'hospital/menu.html', {'base': 'hospital/patient_base.html', 'title': 'Appointments', 'links': [
+        ('patient-view-appointment', 'Your appointments', 'See dates and whether they are confirmed.'),
+        ('patient-book-appointment', 'Book an appointment', 'Choose a doctor and a time.'),
+    ]})
 
 
 @patient_required
@@ -36,6 +40,7 @@ def patient_book_appointment_view(request):
             form.add_error('doctorId', 'Please choose a doctor according to the disease. '
                                        f'This department treats "{keyword}" problems.')
         elif save_appointment(form, request.profile, approved=False):
+            messages.success(request, 'Request sent. An administrator will confirm your appointment.')
             return redirect('patient-view-appointment')
     return render(request, 'hospital/patient_book_appointment.html', {'appointmentForm': form})
 

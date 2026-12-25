@@ -1,74 +1,44 @@
 {% extends 'hospital/admin_base.html' %}
-{% load static %}
+{% block title %}Dashboard – Hospital Management{% endblock %}
 {% block content %}
-{%include 'hospital/admin_dashboard_cards.html'%}
-
-<br><br><br>
-<div class="container">
-  <div class="row">
-    <div class="panel panel-primary col-md-5" style="margin-left:2%;">
-      <div class="panel-heading" style="text-align:center;">
-        <h6 class="panel-title">Recent Doctors</h6>
-      </div>
-      <table class="table table-hover table-striped" id="dev-table">
-        <thead class="thead-dark">
-          <tr>
-            <th>Name</th>
-            <th>Department</th>
-            <th>Contact</th>
-            <th>Status</th>
-
-          </tr>
-        </thead>
-        {% for d in doctors %}
-        <tr>
-          <td> {{d.get_name}}</td>
-          <td>{{d.department}}</td>
-          <td>{{d.mobile}}</td>
-          {%if d.status%}
-          <td> <span class="label label-primary">Permanent</span></td>
-          {% else %}
-          <td> <span class="label label-success">On Hold</span></td>
-          {% endif %}
-
-        </tr>
-        {% endfor %}
-      </table>
-    </div>
-
-    <div class="panel panel-primary col-md-5" style="margin-left:5%;">
-      <div class="panel-heading" style="text-align:center;">
-        <h6 class="panel-title">Recent Patient</h6>
-      </div>
-      <table class="table table-hover table-striped" id="dev-table">
-        <thead class="thead-dark">
-          <tr>
-            <th>Name</th>
-            <th>Symptoms</th>
-            <th>Contact</th>
-            <th>Address</th>
-            <th>Status</th>
-
-          </tr>
-        </thead>
-        {% for p in patients %}
-        <tr>
-          <td> {{p.get_name}}</td>
-          <td>{{p.symptoms}}</td>
-          <td>{{p.mobile}}</td>
-          <td>{{p.address}}</td>
-          {%if p.status%}
-          <td> <span class="label label-primary">Admitted</span></td>
-          {% else %}
-          <td> <span class="label label-success">On Hold</span></td>
-          {% endif %}
-
-        </tr>
-        {% endfor %}
-      </table>
-    </div>
-  </div>
-</div>
-
-
-{% endblock content %}
+<h1>Dashboard</h1>
+<ul class="grid">
+  <li class="panel"><span class="stat">{{ doctorcount.approved }}</span> doctors
+    <p><a href="{% url 'admin-approve-doctor' %}">{{ doctorcount.pending }} waiting for approval</a></p></li>
+  <li class="panel"><span class="stat">{{ patientcount.approved }}</span> patients
+    <p><a href="{% url 'admin-approve-patient' %}">{{ patientcount.pending }} waiting for approval</a></p></li>
+  <li class="panel"><span class="stat">{{ appointmentcount.approved }}</span> appointments
+    <p><a href="{% url 'admin-approve-appointment' %}">{{ appointmentcount.pending }} waiting for approval</a></p></li>
+</ul>
+<div class="title"><h2>Recent patients</h2><a href="{% url 'admin-view-patient' %}">All patients</a></div>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Name</th><th>Symptoms</th><th>Phone</th><th>Address</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for p in patients %}
+  <tr>
+    <td data-label="Name">{{ p.get_name }}</td>
+    <td data-label="Symptoms">{{ p.symptoms }}</td>
+    <td data-label="Phone">{{ p.mobile }}</td>
+    <td data-label="Address">{{ p.address }}</td>
+    <td data-label="Status"><span>{% include 'hospital/status.html' with ok=p.status yes='Admitted' %}</span></td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="5">No patients yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<div class="title"><h2>Recent doctors</h2><a href="{% url 'admin-view-doctor' %}">All doctors</a></div>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Name</th><th>Department</th><th>Phone</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for d in doctors %}
+  <tr>
+    <td data-label="Name">{{ d.get_name }}</td>
+    <td data-label="Department">{{ d.department }}</td>
+    <td data-label="Phone">{{ d.mobile }}</td>
+    <td data-label="Status"><span>{% include 'hospital/status.html' with ok=d.status yes='Active' %}</span></td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="4">No doctors yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

@@ -1,53 +1,21 @@
 {% extends 'hospital/admin_base.html' %}
+{% block title %}Discharge a patient – Hospital Management{% endblock %}
 {% block content %}
-
-<head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Discharge Patient</h6>
-    </div>
-    <table class="table table-hover" id="dev-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Symptoms</th>
-          <th>Contact</th>
-          <th>Discharge</th>
-        </tr>
-      </thead>
-      {% for p in patients %}
-      <tr>
-        <td> {{p.get_name}}</td>
-        <td>{{p.symptoms}}</td>
-        <td>{{p.mobile}}</td>
-        <td><a class="btn btn-danger btn-xs" href="{% url 'discharge-patient' p.id  %}"><span class="glyphicon glyphicon-log-out"></span></a></td>
-      </tr>
-      {% endfor %}
-    </table>
-    {% include 'hospital/pagination.html' with page=patients %}
-  </div>
-
-
-</div>
-
-
-{% endblock content %}
+<h1>Discharge a patient</h1>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Name</th><th>Symptoms</th><th>Phone</th><th>Admitted</th><th><span>Actions</span></th></tr></thead>
+  <tbody>
+  {% for x in patients %}
+  <tr>
+    <td data-label="Name">{{ x.get_name }}</td>
+    <td data-label="Symptoms">{{ x.symptoms }}</td>
+    <td data-label="Phone">{{ x.mobile }}</td>
+    <td data-label="Admitted">{{ x.admitDate|date:"d M Y" }}</td>
+    <td class="actions"><a class="button quiet" href="{% url 'discharge-patient' x.id %}" aria-label="Bill and discharge {{ x.get_name }}">Bill and discharge</a></td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="5">No patients to discharge.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% include 'hospital/pagination.html' with page=patients %}
+{% endblock %}

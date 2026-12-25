@@ -59,7 +59,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
         'hospital',
-        'widget_tweaks',
 ]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

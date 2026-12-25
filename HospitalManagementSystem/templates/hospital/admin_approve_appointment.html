@@ -1,57 +1,21 @@
 {% extends 'hospital/admin_base.html' %}
+{% block title %}Appointments waiting for approval – Hospital Management{% endblock %}
 {% block content %}
-
-<head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Appointment Approvals Required</h6>
-    </div>
-    <table class="table table-hover" id="dev-table">
-      <thead>
-        <tr>
-          <th>Doctor Name</th>
-          <th>Patient Name</th>
-          <th>Description</th>
-          <th>Date</th>
-          <th>Approve</th>
-          <th>Reject</th>
-        </tr>
-      </thead>
-      {% for a in appointments %}
-      <tr>
-        <td> {{a.doctorName}}</td>
-        <td>{{a.patientName}}</td>
-        <td>{{a.description}}</td>
-        <td>{{a.appointmentDate}} {{a.appointmentTime|time:'H:i'}}</td>
-        <td><form method="post" action="{% url 'approve-appointment' a.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary btn-xs" aria-label="Approve"><span class="glyphicon glyphicon-ok"></span></button></form></td>
-        <td><form method="post" action="{% url 'reject-appointment' a.id %}">{% csrf_token %}<button type="submit" class="btn btn-danger btn-xs" aria-label="Reject"><span class="glyphicon glyphicon-trash"></span></button></form></td>
-      </tr>
-      {% endfor %}
-    </table>
-    {% include 'hospital/pagination.html' with page=appointments %}
-  </div>
-
-
-</div>
-
-
-{% endblock content %}
+<h1>Appointments waiting for approval</h1>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Visit</th><th>Doctor</th><th>Patient</th><th>Description</th><th><span>Actions</span></th></tr></thead>
+  <tbody>
+  {% for x in appointments %}
+  <tr>
+    <td data-label="Visit">{{ x.appointmentDate|date:"d M Y" }}{% if x.appointmentTime %}, {{ x.appointmentTime|time:"H:i" }}{% endif %}</td>
+    <td data-label="Doctor">{{ x.doctorName }}</td>
+    <td data-label="Patient">{{ x.patientName }}</td>
+    <td data-label="Description">{{ x.description }}</td>
+    <td class="actions">{% url 'approve-appointment' x.id as go %}{% include 'hospital/action.html' with url=go label='Approve' who=x.patientName %} {% url 'reject-appointment' x.id as go %}{% include 'hospital/action.html' with url=go label='Reject' who=x.patientName style='danger' confirm=True %}</td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="5">No appointments are waiting for approval.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% include 'hospital/pagination.html' with page=appointments %}
+{% endblock %}

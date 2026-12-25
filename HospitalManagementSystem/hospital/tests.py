@@ -192,7 +192,7 @@ class AccountTests(HospitalTestCase):
     def test_signup_then_login_waits_for_approval(self):
         self.client.post('/patientsignup', self.signup_data())
         response = self.client.post('/patientlogin', {'username': 'newuser', 'password': PASSWORD}, follow=True)
-        self.assertTemplateUsed(response, 'hospital/patient_wait_for_approval.html')
+        self.assertTemplateUsed(response, 'hospital/wait_for_approval.html')
 
     def test_signup_rejects_weak_password(self):
         response = self.client.post('/patientsignup', self.signup_data(password='123'))
@@ -436,7 +436,7 @@ class BillAccessTests(HospitalTestCase):
     def test_no_bill_yet(self):
         self.login(self.patient)
         self.assertEqual(self.client.get(f'/download-pdf/{self.patient.id}').status_code, 404)
-        self.assertContains(self.client.get('/patient-discharge'), 'Not Discharged')
+        self.assertContains(self.client.get('/patient-discharge'), 'not been discharged')
 
     def test_pdf_with_vietnamese_text(self):
         make_bill(self.patient, self.doctor, patientName='Nguyễn Thị Ánh Tuyết')

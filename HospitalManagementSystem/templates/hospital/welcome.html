@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ role }} – Hospital Management{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>{{ role }}</h1>
+<p>{{ text }}</p>
+<a class="button" href="{% url login %}">Log in</a>
+{% if signup %}<a class="button quiet" href="{% url signup %}">Create an account</a>{% endif %}
+{% endblock %}

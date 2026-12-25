@@ -1,41 +1,74 @@
 # Hospital Management System (HMS)
 
-A web-based Hospital Management System built to digitalize and streamline the daily operations of a hospital or clinic — patient registration, doctor scheduling, and appointment booking — through a centralized platform.
+[![Tests](https://github.com/svtpegasus-sora/HMS/actions/workflows/tests.yml/badge.svg)](https://github.com/svtpegasus-sora/HMS/actions/workflows/tests.yml)
 
-> Course project for **CO2014 — Database Systems**, Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (HCMUT).
+A Django and MySQL web app for a hospital or clinic: accounts, appointments, discharge and billing.
 
-## Overview
+> It began as a course project for **CO2014 — Database Systems**, Faculty of Computer Science and Engineering,
+> Ho Chi Minh City University of Technology (HCMUT). Access control, tests, performance and the interface were reworked
+> afterwards.
 
-This system supports three core user roles — **Admin**, **Doctor**, and **Patient** — each with role-specific access and functionality:
+![Admin dashboard](docs/screenshots/after-admin-dashboard.png)
 
-- **Admin** — manages the system, approves doctors, and oversees overall data
-- **Doctor** — views assigned patients, accesses patient records, and manages their specialization/availability
-- **Patient** — books appointments, reports symptoms, and views their records
+## What it does
 
-Appointments tie patients and doctors together with a date, time, and symptom description, and can be booked by either the admin or the patient.
+- **Admin**: approves accounts and appointments, manages doctors and patients, creates the final bill at discharge.
+- **Doctor**: sees their own patients, appointments and discharged patients.
+- **Patient**: signs up, books a 30-minute visit, follows its status and downloads the bill as a PDF.
 
-## Tech Stack
+New doctors and patients wait until an admin approves them.
 
-| Layer | Technology |
-|---|---|
-| Backend | Python (Django) |
-| Database | MySQL |
-| Frontend | HTML, CSS |
+## Tech stack
+
+Python, Django 5.2 LTS, MySQL 8, Django templates with one hand-written stylesheet, GitHub Actions.
+
+## Security & testing
+
+- Every URL is listed with the roles that may use it in [docs/permissions.md](docs/permissions.md). A test calls each one as
+  a visitor, patient, doctor and admin, and fails if a new URL is not listed.
+- Doctors and patients only reach their own records. Someone else's record answers 404.
+- Anything that changes data needs POST and a CSRF token.
+- Unique constraints in MySQL stop a doctor or patient being booked twice in a slot, even by simultaneous requests.
+- Sign-up, editing, deletion and discharge each run in one transaction. Discharge locks the patient row, so a double click
+  creates one bill.
+- Profile photos are private files, limited to JPEG, PNG and WebP up to 2 MB.
+- Secrets come from environment variables, and the app does not start without them.
+- 57 tests run on MySQL for every pull request. Run them with `python manage.py test`.
+
+Known limits: there is no login rate limiting, and `patientId`/`doctorId` are plain numbers rather than foreign keys, so the
+code cleans up references itself when an account is deleted.
+
+## Performance
+
+Measured with `seed_demo`, before and after removing N+1 queries, paginating lists and adding three indexes:
+
+| Page | Queries, 200 patients | Response time, 50,000 patients |
+|---|---|---|
+| Admin dashboard | 231 → 8 | 32.1 s → 29 ms |
+| Patient list | 184 → 5 | 35.8 s → 14 ms |
+| Doctor dashboard | 10 → 9 | 742 ms → 27 ms |
+
+Times are from one development machine. A test fails if any page's query count grows with the number of rows.
 
 ## Database
 
-The conceptual model is built around the core entities **Patient**, **Doctor**, **Appointment**, **Administrator**, and **Users**, each mapped to a corresponding MySQL table (`HMS.PATIENT`, `HMS.DOCTOR`, `HMS.APPOINTMENT`, etc.) with appropriate primary/foreign key relationships — for example, an appointment references both a patient and a doctor.
+The tables come from [hospital/models.py](HospitalManagementSystem/hospital/models.py) through Django migrations, and all
+access goes through the Django ORM.
 
-Database access is handled directly through Django's raw SQL interface:
+| Model | Holds |
+|---|---|
+| `Doctor` | One per user: department, contact details, photo, approved or not |
+| `Patient` | One per user: symptoms, contact details, assigned doctor, admit date, approved or not |
+| `Appointment` | Doctor, patient, date, time, description, confirmed or not |
+| `PatientDischargeDetails` | A bill, with a copy of the patient's details on the day of discharge |
 
-```python
-from django.db import connection
+Logins and roles use Django's own `User` and `Group` tables. `assignedDoctorId`, `Appointment.patientId` and `doctorId` store
+the *user* id; `PatientDischargeDetails.patientId` stores the *patient* id.
 
-with connection.cursor() as cursor:
-    cursor.execute("SELECT * FROM HMS.DOCTOR;")
-```
+[docs/coursework/hms_database.sql](docs/coursework/hms_database.sql) is the larger database design from the course report
+(rooms, nurses, medicine, triggers, roles). The web app does not use it.
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
@@ -69,18 +102,27 @@ python manage.py test
 python manage.py runserver
 ```
 
+For an empty development database, `python manage.py seed_demo` creates made-up people: `admin0`, `doctor0`–`doctor19` and
+`patient0`–`patient199`, all with the password `Demo-pass-2026`. It only runs with `DJANGO_DEBUG=True`.
+
 Then open your browser to `http://127.0.0.1:8000/` to access the system.
+
+## Before and after
+
+| Before | After |
+|---|---|
+| ![Home page before](docs/screenshots/before-home.png) | ![Home page after](docs/screenshots/after-home.png) |
+| ![Admin dashboard before](docs/screenshots/before-admin-dashboard.png) | ![Admin dashboard after](docs/screenshots/after-admin-dashboard.png) |
+| ![Doctor dashboard before](docs/screenshots/before-doctor-dashboard.png) | ![Doctor dashboard after](docs/screenshots/after-doctor-dashboard.png) |
+| ![Booking form before](docs/screenshots/before-patient-book-appointment.png) | ![Booking form after](docs/screenshots/after-patient-book-appointment.png) |
+| ![Bill before](docs/screenshots/before-patient-discharge.png) | ![Bill after](docs/screenshots/after-patient-discharge.png) |
+| ![Patient list on a phone before](docs/screenshots/before-m-admin-view-patient.png) | ![Patient list on a phone after](docs/screenshots/after-m-admin-view-patient.png) |
+
+All people in the screenshots are made up.
 
 ## Team
 
-Project by **Group 7 (CC01 - Team 7)**
-
-| Name | Student ID |
-|---|---|
-| Nguyễn Phúc Nguyên (Leader) | 2352831 |
-| Cao Lê Minh Khoa | 2352550 |
-| Lê Dũng | 2252131 |
-| Đinh Ngọc Việt | 2353317 |
+**Group 7 (CC01 - Team 7)**: Nguyễn Phúc Nguyên (leader), Cao Lê Minh Khoa, Lê Dũng, Đinh Ngọc Việt.
 
 **Instructor:** Đỗ Trường Thịnh
 

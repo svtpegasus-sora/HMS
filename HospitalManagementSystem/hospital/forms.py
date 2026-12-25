@@ -18,7 +18,7 @@ VISIT_TIMES = [(f'{hour:02}:{minute}',) * 2 for hour in range(8, 17) for minute 
 
 class UserForm(forms.ModelForm):
     """Login details of a doctor or patient. When editing, a blank password keeps the current one."""
-    password = forms.CharField(widget=forms.PasswordInput())
+    password = forms.CharField(widget=forms.PasswordInput(attrs={'autocomplete': 'new-password'}))
 
     class Meta:
         model = User
@@ -26,7 +26,11 @@ class UserForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['password'].required = self.instance.pk is None
+        if self.instance.pk:
+            self.fields['password'].required = False
+            self.fields['password'].help_text = 'Leave blank to keep the current password.'
+        else:
+            self.fields['password'].help_text = 'At least 8 characters, not only numbers, not a common password.'
 
     def _post_clean(self):
         super()._post_clean()  # fills self.instance, which the similarity check needs
@@ -45,8 +49,12 @@ class UserForm(forms.ModelForm):
 
 class ProfileForm(forms.ModelForm):
     # `status` is left out on purpose: a posted status=on would let people approve themselves.
-    mobile = forms.CharField(max_length=20, validators=[
+    mobile = forms.CharField(label='Phone', max_length=20, widget=forms.TextInput(attrs={'type': 'tel'}), validators=[
         RegexValidator(r'^\+?\d{9,15}$', 'Enter a phone number of 9 to 15 digits.')])
+
+    profile_pic = forms.ImageField(
+        label='Photo', required=False, help_text='Optional. JPEG, PNG or WebP, up to 2 MB.',
+        widget=forms.FileInput(attrs={'accept': 'image/jpeg,image/png,image/webp'}))
 
     def clean_profile_pic(self):
         picture = self.cleaned_data['profile_pic']
@@ -66,15 +74,15 @@ class DoctorForm(ProfileForm):
         fields = ['address', 'mobile', 'department', 'profile_pic']
 
 
-def approved(model, empty_label):
+def approved(model, label):
     # The value is the user id, which is what the *Id columns store.
     return forms.ModelChoiceField(queryset=model.objects.filter(status=True).select_related('user'),
-                                  empty_label=empty_label, to_field_name='user_id')
+                                  label=label, empty_label='Choose one', to_field_name='user_id')
 
 
 class PatientForm(ProfileForm):
     group = 'PATIENT'
-    assignedDoctorId = approved(models.Doctor, 'Name and Department')
+    assignedDoctorId = approved(models.Doctor, 'Doctor')
 
     class Meta:
         model = models.Patient
@@ -93,17 +101,21 @@ class PatientUpdateForm(PatientForm):
     """For admins. A new admit date starts a new stay, which can be billed again."""
     class Meta(PatientForm.Meta):
         fields = PatientForm.Meta.fields + ['admitDate']
+        labels = {'admitDate': 'Admitted on'}
+        help_texts = {'admitDate': 'After a discharge, a new date starts a new stay with its own bill.'}
         widgets = {'admitDate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')}
 
 
 class PatientAppointmentForm(forms.ModelForm):
-    doctorId = approved(models.Doctor, 'Doctor Name and Department')
-    appointmentTime = forms.TypedChoiceField(choices=VISIT_TIMES, coerce=time.fromisoformat)
+    doctorId = approved(models.Doctor, 'Doctor')
+    appointmentTime = forms.TypedChoiceField(label='Time', choices=VISIT_TIMES, coerce=time.fromisoformat)
 
     class Meta:
         model = models.Appointment
         fields = ['description', 'appointmentDate', 'appointmentTime']
-        widgets = {'appointmentDate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')}
+        labels = {'appointmentDate': 'Date', 'description': 'What is the problem?'}
+        widgets = {'appointmentDate': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+                   'description': forms.Textarea(attrs={'rows': 4})}
 
     def clean(self):
         data = super().clean()
@@ -114,17 +126,17 @@ class PatientAppointmentForm(forms.ModelForm):
 
 
 class AppointmentForm(PatientAppointmentForm):
-    patientId = approved(models.Patient, 'Patient Name and Symptoms')
+    patientId = approved(models.Patient, 'Patient')
 
 
 class BillForm(forms.Form):
-    roomCharge = forms.IntegerField(min_value=0, max_value=1_000_000)
-    doctorFee = forms.IntegerField(min_value=0, max_value=1_000_000)
-    medicineCost = forms.IntegerField(min_value=0, max_value=1_000_000)
-    OtherCharge = forms.IntegerField(min_value=0, max_value=1_000_000)
+    roomCharge = forms.IntegerField(label='Room, per day ($)', min_value=0, max_value=1_000_000)
+    doctorFee = forms.IntegerField(label='Doctor ($)', min_value=0, max_value=1_000_000)
+    medicineCost = forms.IntegerField(label='Medicine ($)', min_value=0, max_value=1_000_000)
+    OtherCharge = forms.IntegerField(label='Other ($)', min_value=0, max_value=1_000_000)
 
 
 class ContactusForm(forms.Form):
     Name = forms.CharField(max_length=30)
     Email = forms.EmailField()
-    Message = forms.CharField(max_length=500, widget=forms.Textarea(attrs={'rows': 3, 'cols': 30}))
+    Message = forms.CharField(max_length=500, widget=forms.Textarea(attrs={'rows': 5}))

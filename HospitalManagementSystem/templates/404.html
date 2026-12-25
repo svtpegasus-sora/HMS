@@ -1,9 +1,8 @@
-{% extends 'hospital/homebase.html' %}
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+{% block width %}narrow{% endblock %}
 {% block content %}
-<br><br>
-<div class="jumbotron">
-  <h1 class="display-4">Page not found</h1>
-  <p class="lead">It may have been removed, or the link is wrong.</p>
-  <a class="btn btn-primary" href="/">Home</a>
-</div>
-{% endblock content %}
+<h1>Page not found</h1>
+<p>The link may be wrong, or the record may have been removed.</p>
+<a class="button" href="/">Go to the home page</a>
+{% endblock %}

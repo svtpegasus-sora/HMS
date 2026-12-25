@@ -14,10 +14,13 @@ from .common import account_page
 logger = logging.getLogger(__name__)
 
 
-def welcome_page(request, template):
+SIGNED_UP = 'Account created. You can use it once an administrator approves it.'
+
+
+def welcome_page(request, template, **context):
     if request.user.is_authenticated:
         return redirect('afterlogin')
-    return render(request, template)
+    return render(request, template, context)
 
 
 def home_view(request):
@@ -25,23 +28,26 @@ def home_view(request):
 
 
 def adminclick_view(request):
-    return welcome_page(request, 'hospital/adminclick.html')
+    return welcome_page(request, 'hospital/welcome.html', role='Administrators', login='adminlogin',
+                        text='Approve accounts, manage bookings and bills.')
 
 
 def doctorclick_view(request):
-    return welcome_page(request, 'hospital/doctorclick.html')
+    return welcome_page(request, 'hospital/welcome.html', role='Doctors', login='doctorlogin', signup='doctorsignup',
+                        text='See your patients and your appointments.')
 
 
 def patientclick_view(request):
-    return welcome_page(request, 'hospital/patientclick.html')
+    return welcome_page(request, 'hospital/welcome.html', role='Patients', login='patientlogin', signup='patientsignup',
+                        text='Book a visit, follow your appointments and download your bill.')
 
 
 def doctor_signup_view(request):
-    return account_page(request, DoctorForm, 'hospital/doctorsignup.html', 'doctorlogin')
+    return account_page(request, DoctorForm, 'hospital/signup.html', 'Register as a doctor', 'doctorlogin', SIGNED_UP)
 
 
 def patient_signup_view(request):
-    return account_page(request, PatientForm, 'hospital/patientsignup.html', 'patientlogin')
+    return account_page(request, PatientForm, 'hospital/signup.html', 'Register as a patient', 'patientlogin', SIGNED_UP)
 
 
 def afterlogin_view(request):
@@ -54,7 +60,7 @@ def afterlogin_view(request):
         if has_role(request.user):
             if model.objects.filter(user=request.user, status=True).exists():
                 return redirect(f'{role}-dashboard')
-            return render(request, f'hospital/{role}_wait_for_approval.html')
+            return render(request, 'hospital/wait_for_approval.html')
     raise PermissionDenied
 
 

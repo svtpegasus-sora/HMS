@@ -1,0 +1,9 @@
+{% extends base %}
+{% block title %}{{ title }} – Hospital Management{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<ul class="grid">
+  {% for url, label, text in links %}<li class="panel"><a href="{% url url %}">{{ label }}</a><p>{{ text }}</p></li>
+  {% endfor %}
+</ul>
+{% endblock %}

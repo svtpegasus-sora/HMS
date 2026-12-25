@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -33,7 +34,10 @@ def doctor_dashboard_view(request):
 
 @doctor_required
 def doctor_patient_view(request):
-    return render(request, 'hospital/doctor_patient.html')
+    return render(request, 'hospital/menu.html', {'base': 'hospital/doctor_base.html', 'title': 'Patients', 'links': [
+        ('doctor-view-patient', 'Your patients', 'People assigned to you.'),
+        ('doctor-view-discharge-patient', 'Discharged', 'Patients you have already discharged.'),
+    ]})
 
 
 @doctor_required
@@ -51,7 +55,10 @@ def doctor_view_discharge_patient_view(request):
 
 @doctor_required
 def doctor_appointment_view(request):
-    return render(request, 'hospital/doctor_appointment.html')
+    return render(request, 'hospital/menu.html', {'base': 'hospital/doctor_base.html', 'title': 'Appointments', 'links': [
+        ('doctor-view-appointment', 'Your appointments', 'Confirmed visits and contact details.'),
+        ('doctor-delete-appointment', 'Delete an appointment', 'Remove a visit that will not take place.'),
+    ]})
 
 
 @doctor_required
@@ -68,4 +75,5 @@ def doctor_delete_appointment_view(request):
 @require_POST
 def delete_appointment_view(request, pk):
     get_object_or_404(Appointment, id=pk, doctorId=request.user.id).delete()
+    messages.success(request, 'Appointment deleted.')
     return redirect('doctor-delete-appointment')

@@ -1,59 +1,22 @@
 {% extends 'hospital/doctor_base.html' %}
+{% block title %}Patients you discharged – Hospital Management{% endblock %}
 {% block content %}
-{%load static%}
-
-<head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Your Discharged Patient List</h6>
-    </div>
-    <table class="table table-hover" id="dev-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-
-          <th>Admit Date</th>
-          <th>Release Date</th>
-          <th>Symptoms</th>
-          <th>Contact</th>
-          <th>Address</th>
-
-        </tr>
-      </thead>
-      {% for p in dischargedpatients %}
-      <tr>
-        <td> {{p.patientName}}</td>
-        <td>{{p.admitDate}}</td>
-        <td>{{p.releaseDate}}</td>
-        <td>{{p.symptoms}}</td>
-        <td>{{p.mobile}}</td>
-        <td>{{p.address}}</td>
-      </tr>
-      {% endfor %}
-    </table>
-    {% include 'hospital/pagination.html' with page=dischargedpatients %}
-  </div>
-</div>
-
-
-{% endblock content %}
+<h1>Patients you discharged</h1>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Name</th><th>Admitted</th><th>Released</th><th>Symptoms</th><th>Phone</th><th>Address</th></tr></thead>
+  <tbody>
+  {% for x in dischargedpatients %}
+  <tr>
+    <td data-label="Name">{{ x.patientName }}</td>
+    <td data-label="Admitted">{{ x.admitDate|date:"d M Y" }}</td>
+    <td data-label="Released">{{ x.releaseDate|date:"d M Y" }}</td>
+    <td data-label="Symptoms">{{ x.symptoms }}</td>
+    <td data-label="Phone">{{ x.mobile }}</td>
+    <td data-label="Address">{{ x.address }}</td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="6">You have not discharged any patients yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% include 'hospital/pagination.html' with page=dischargedpatients %}
+{% endblock %}

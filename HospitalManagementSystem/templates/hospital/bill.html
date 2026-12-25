@@ -1,0 +1,19 @@
+<section class="panel">
+  <dl>
+    <dt>Patient</dt><dd>{{ bill.patientName }}, {{ bill.mobile }}, {{ bill.address }}</dd>
+    <dt>Doctor</dt><dd>{{ bill.assignedDoctorName }}</dd>
+    <dt>Symptoms</dt><dd>{{ bill.symptoms }}</dd>
+    <dt>Stay</dt><dd>{{ bill.admitDate|date:"d M Y" }} to {{ bill.releaseDate|date:"d M Y" }} ({{ bill.daySpent }} day{{ bill.daySpent|pluralize }})</dd>
+  </dl>
+</section>
+<div class="scroll"><table>
+  <thead><tr><th>Item</th><th class="number">Amount ($)</th></tr></thead>
+  <tbody>
+    <tr><td>Room, {{ bill.daySpent }} day{{ bill.daySpent|pluralize }}</td><td class="number">{{ bill.roomCharge }}</td></tr>
+    <tr><td>Doctor</td><td class="number">{{ bill.doctorFee }}</td></tr>
+    <tr><td>Medicine</td><td class="number">{{ bill.medicineCost }}</td></tr>
+    <tr><td>Other</td><td class="number">{{ bill.OtherCharge }}</td></tr>
+    <tr class="total"><td>Total</td><td class="number">{{ bill.total }}</td></tr>
+  </tbody>
+</table></div>
+<a class="button" href="{% url 'download-pdf' bill.patientId %}">Download PDF</a>

@@ -21,9 +21,9 @@ urlpatterns = [
     path('doctorsignup', public.doctor_signup_view,name='doctorsignup'),
     path('patientsignup', public.patient_signup_view,name='patientsignup'),
     
-    path('adminlogin', LoginView.as_view(template_name='hospital/adminlogin.html'),name='adminlogin'),
-    path('doctorlogin', LoginView.as_view(template_name='hospital/doctorlogin.html'),name='doctorlogin'),
-    path('patientlogin', LoginView.as_view(template_name='hospital/patientlogin.html'),name='patientlogin'),
+    path('adminlogin', LoginView.as_view(template_name='hospital/login.html', extra_context={'role': 'Admin'}),name='adminlogin'),
+    path('doctorlogin', LoginView.as_view(template_name='hospital/login.html', extra_context={'role': 'Doctor', 'signup': 'doctorsignup'}),name='doctorlogin'),
+    path('patientlogin', LoginView.as_view(template_name='hospital/login.html', extra_context={'role': 'Patient', 'signup': 'patientsignup'}),name='patientlogin'),
 
 
     path('afterlogin', public.afterlogin_view,name='afterlogin'),

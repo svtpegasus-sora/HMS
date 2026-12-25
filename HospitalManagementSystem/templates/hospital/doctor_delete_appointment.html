@@ -1,53 +1,21 @@
 {% extends 'hospital/doctor_base.html' %}
+{% block title %}Delete an appointment – Hospital Management{% endblock %}
 {% block content %}
-{%load static%}
-
-<head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Delete Your Appointments</h6>
-    </div>
-    <table class="table table-hover" id="dev-table">
-      <thead>
-        <tr>
-          <th>Patient Name</th>
-          <th>Picture</th>
-          <th>Description</th>
-          <th>Delete</th>
-        </tr>
-      </thead>
-      {% for a,p in appointments %}
-      <tr>
-        <td>{{a.patientName}}</td>
-        <td> {% if p %}<img src="{{ p.pic_url }}" alt="Profile Pic" height="40px" width="40px" />{% endif %}</td>
-        <td>{{a.description}}</td>
-        <td><form method="post" action="{% url 'delete-appointment' a.id %}">{% csrf_token %}<button type="submit" class="btn btn-danger btn-xs" aria-label="Delete"><span class="glyphicon glyphicon-trash"></span></button></form></td>
-      </tr>
-      {% endfor %}
-    </table>
-    {% include 'hospital/pagination.html' with page=page %}
-  </div>
-</div>
-
-
-{% endblock content %}
+<h1>Delete an appointment</h1>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Photo</th><th>Patient</th><th>Visit</th><th>Description</th><th><span>Actions</span></th></tr></thead>
+  <tbody>
+  {% for x, p in appointments %}
+  <tr>
+    <td data-label="Photo">{% if p %}<img class="photo" src="{{ p.pic_url }}" alt="">{% endif %}</td>
+    <td data-label="Patient">{{ x.patientName }}</td>
+    <td data-label="Visit">{{ x.appointmentDate|date:"d M Y" }}{% if x.appointmentTime %}, {{ x.appointmentTime|time:"H:i" }}{% endif %}</td>
+    <td data-label="Description">{{ x.description }}</td>
+    <td class="actions">{% url 'delete-appointment' x.id as go %}{% include 'hospital/action.html' with url=go label='Delete' who=x.patientName style='danger' confirm=True %}</td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="5">You have no appointments to delete.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% include 'hospital/pagination.html' with page=page %}
+{% endblock %}
