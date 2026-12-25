@@ -59,6 +59,8 @@ class ProfileForm(forms.ModelForm):
 
 
 class DoctorForm(ProfileForm):
+    group = 'DOCTOR'
+
     class Meta:
         model = models.Doctor
         fields = ['address', 'mobile', 'department', 'profile_pic']
@@ -66,11 +68,12 @@ class DoctorForm(ProfileForm):
 
 def approved(model, empty_label):
     # The value is the user id, which is what the *Id columns store.
-    return forms.ModelChoiceField(queryset=model.objects.filter(status=True), empty_label=empty_label,
-                                  to_field_name='user_id')
+    return forms.ModelChoiceField(queryset=model.objects.filter(status=True).select_related('user'),
+                                  empty_label=empty_label, to_field_name='user_id')
 
 
 class PatientForm(ProfileForm):
+    group = 'PATIENT'
     assignedDoctorId = approved(models.Doctor, 'Name and Department')
 
     class Meta:

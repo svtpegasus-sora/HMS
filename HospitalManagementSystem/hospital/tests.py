@@ -11,8 +11,10 @@ from unittest import mock
 from django.conf import settings
 from django.contrib.auth.models import Group, User
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.db import IntegrityError, transaction
+from django.core.management import CommandError, call_command
+from django.db import IntegrityError, connection, transaction
 from django.test import Client, TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.urls import get_resolver
 from django.utils import timezone
 from PIL import Image
@@ -497,9 +499,62 @@ class ContactTests(HospitalTestCase):
         self.assertEqual(self.client.post('/contactus', {**self.DATA, 'Name': 'a\nBcc: x@y.z'}).status_code, 200)
 
     def test_mail_server_down(self):
-        with mock.patch('hospital.views.send_mail', side_effect=SMTPException):
+        with mock.patch('hospital.views.public.send_mail', side_effect=SMTPException):
             response = self.client.post('/contactus', self.DATA)
         self.assertContains(response, 'could not be sent')
+
+
+class QueryCountTests(HospitalTestCase):
+    """The number of queries must not depend on the number of rows."""
+
+    def add_rows(self, count, prefix):
+        for i in range(count):
+            make_doctor(f'{prefix}d{i}', approved=i % 2 == 0)
+            patient = make_patient(f'{prefix}p{i}', self.doctor, approved=i % 2 == 0)
+            make_appointment(patient, self.doctor, approved=i % 2 == 0)
+            make_appointment(self.patient, self.doctor)
+            make_bill(patient, self.doctor)
+
+    def count_queries(self):
+        counts = {}
+        for user, paths in ((self.admin, PermissionMatrixTests.ADMIN_GET), (self.doctor, PermissionMatrixTests.DOCTOR_GET),
+                            (self.patient, PermissionMatrixTests.PATIENT_GET)):
+            self.login(user)
+            for path in paths:
+                url = '/' + path.format(doctor=self.doctor.id, patient=self.patient.id)
+                with CaptureQueriesContext(connection) as queries:
+                    self.assertEqual(self.client.get(url).status_code, 200)
+                counts[url] = len(queries)
+        return counts
+
+    def test_no_page_grows_with_the_data(self):
+        self.add_rows(2, 'a')
+        few = self.count_queries()
+        self.add_rows(10, 'b')
+        self.assertEqual(self.count_queries(), few)
+
+    def test_lists_are_paginated_newest_first(self):
+        for i in range(21):
+            make_patient(f'many{i}', self.doctor)
+        self.login(self.admin)
+        first = self.client.get('/admin-view-patient')
+        self.assertContains(first, 'Page 1 of 2')
+        self.assertContains(first, 'many20 symptoms')
+        self.assertNotContains(first, 'alice symptoms')
+        self.assertContains(self.client.get('/admin-view-patient?page=2'), 'alice symptoms')
+        self.assertEqual(self.client.get('/admin-view-patient?page=oops').status_code, 200)
+
+
+class SeedDemoTests(TestCase):
+    def test_refuses_outside_development(self):
+        with self.assertRaises(CommandError):
+            call_command('seed_demo')
+
+    @override_settings(DEBUG=True)
+    def test_creates_usable_accounts(self):
+        call_command('seed_demo', patients=60, stdout=io.StringIO())
+        self.client.login(username='doctor0', password='Demo-pass-2026')
+        self.assertContains(self.client.get('/doctor-view-patient'), 'Trần Hưng Đạo')
 
 
 class SettingsTests(TestCase):

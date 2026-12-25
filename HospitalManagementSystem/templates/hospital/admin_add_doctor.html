@@ -57,7 +57,7 @@
         <p>Add New Doctor To Hospital</p>
       </div>
       <div class="form-content">
-        {% include 'hospital/form_errors.html' with form=userForm %}{% include 'hospital/form_errors.html' with form=doctorForm %}
+        {% include 'hospital/form_errors.html' with form=userForm %}{% include 'hospital/form_errors.html' with form=profileForm %}
         <div class="row">
           <div class="col-md-6">
             <div class="form-group">
@@ -67,10 +67,10 @@
               {% render_field userForm.username class="form-control" placeholder="Username" %}
             </div>
             <div class="form-group">
-              {% render_field doctorForm.department class="form-control" placeholder="Department" %}
+              {% render_field profileForm.department class="form-control" placeholder="Department" %}
             </div>
             <div class="form-group">
-              {% render_field doctorForm.address class="form-control" placeholder="Address" %}
+              {% render_field profileForm.address class="form-control" placeholder="Address" %}
             </div>
 
           </div>
@@ -82,10 +82,10 @@
               {% render_field userForm.password class="form-control" placeholder="Password" %}
             </div>
             <div class="form-group">
-              {% render_field doctorForm.mobile class="form-control"  placeholder="Contact" %}
+              {% render_field profileForm.mobile class="form-control"  placeholder="Contact" %}
             </div>
             <div class="form-group">
-              {% render_field doctorForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" %}
+              {% render_field profileForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" %}
             </div>
           </div>
         </div>

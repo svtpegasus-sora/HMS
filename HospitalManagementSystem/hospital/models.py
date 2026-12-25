@@ -46,7 +46,7 @@ class Patient(models.Model):
     address = models.CharField(max_length=40)
     mobile = models.CharField(max_length=20,null=False)
     symptoms = models.CharField(max_length=100,null=False)
-    assignedDoctorId = models.PositiveIntegerField(null=True)
+    assignedDoctorId = models.PositiveIntegerField(null=True,db_index=True)
     admitDate=models.DateField(default=timezone.localdate,validators=[validate_not_future])
     status=models.BooleanField(default=False)
     @property
@@ -82,9 +82,9 @@ class Appointment(models.Model):
 
 
 class PatientDischargeDetails(models.Model):
-    patientId=models.PositiveIntegerField(null=True)
+    patientId=models.PositiveIntegerField(null=True,db_index=True)
     patientName=models.CharField(max_length=301)
-    assignedDoctorId=models.PositiveIntegerField(null=True)
+    assignedDoctorId=models.PositiveIntegerField(null=True,db_index=True)
     assignedDoctorName=models.CharField(max_length=301)
     address = models.CharField(max_length=40)
     mobile = models.CharField(max_length=20,null=True)

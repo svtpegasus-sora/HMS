@@ -140,9 +140,9 @@
     <div class="col-md-4 market-update-gd">
       <div class="market-update-block clr-block-1">
         <div class="col-md-8 market-update-left">
-          <h3>{{doctorcount}}</h3>
+          <h3>{{doctorcount.approved}}</h3>
           <h4>Total Doctor</h4>
-          <p>Approval Required : {{pendingdoctorcount}}</p>
+          <p>Approval Required : {{doctorcount.pending}}</p>
         </div>
         <div class="col-md-4 market-update-right">
           <i class="fa fa-user-md"></i>
@@ -153,9 +153,9 @@
     <div class="col-md-4 market-update-gd">
       <div class="market-update-block clr-block-2">
         <div class="col-md-8 market-update-left">
-          <h3>{{patientcount}}</h3>
+          <h3>{{patientcount.approved}}</h3>
           <h4>Total Patient</h4>
-          <p>Wants to Admit : {{pendingpatientcount}}</p>
+          <p>Wants to Admit : {{patientcount.pending}}</p>
         </div>
         <div class="col-md-4 market-update-right">
           <i class="fa fa-user-o"></i>
@@ -166,9 +166,9 @@
     <div class="col-md-4 market-update-gd">
       <div class="market-update-block clr-block-3">
         <div class="col-md-8 market-update-left">
-          <h3>{{appointmentcount}}</h3>
+          <h3>{{appointmentcount.approved}}</h3>
           <h4>Total Appointment</h4>
-          <p>Approve Appointments :{{pendingappointmentcount}} </p>
+          <p>Approve Appointments :{{appointmentcount.pending}} </p>
         </div>
         <div class="col-md-4 market-update-right">
           <i class="fa fa-calendar"> </i>
