@@ -1,8 +1,23 @@
 {% extends 'hospital/patient_base.html' %}
-{% load static %}
+{% block title %}Dashboard – Hospital Management{% endblock %}
 {% block content %}
-{%include 'hospital/patient_dashboard_cards.html'%}
-<br><br><br><br>
-
-
-{% endblock content %}
+<div class="title"><h1>Hello {{ request.user.first_name }}</h1><a class="button" href="{% url 'patient-book-appointment' %}">Book an appointment</a></div>
+<section class="panel">
+  <h2>Your doctor</h2>
+  {% if doctor %}
+  <dl>
+    <dt>Name</dt><dd>{{ doctor.get_name }}</dd>
+    <dt>Department</dt><dd>{{ doctor.department }}</dd>
+    <dt>Phone</dt><dd>{{ doctor.mobile }}</dd>
+    <dt>Address</dt><dd>{{ doctor.address }}</dd>
+  </dl>
+  {% else %}<p>No doctor is assigned to you right now. The hospital will choose one for you.</p>{% endif %}
+</section>
+<section class="panel">
+  <h2>Your stay</h2>
+  <dl>
+    <dt>Symptoms</dt><dd>{{ patient.symptoms }}</dd>
+    <dt>Admitted</dt><dd>{{ patient.admitDate|date:"d M Y" }}</dd>
+  </dl>
+</section>
+{% endblock %}

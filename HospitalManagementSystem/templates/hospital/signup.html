@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} – Hospital Management{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>An administrator checks every new account before it can be used.</p>
+<form method="post" enctype="multipart/form-data" class="panel form">
+  {% csrf_token %}
+  {{ userForm }}
+  {{ profileForm }}
+  <button class="button">Create account</button>
+</form>
+<p>Already registered? <a href="{% url done %}">Log in</a></p>
+{% endblock %}

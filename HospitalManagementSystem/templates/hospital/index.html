@@ -1,73 +1,18 @@
-{% extends 'hospital/homebase.html' %}
+{% extends 'base.html' %}
 {% load static %}
-
-
-
 {% block content %}
-
-
-<head>
-  <style media="screen">
-    .jumbotron {
-      margin-top: 0px;
-      margin-bottom: 0px;
-      background-image: url('{% static "images/back.jpg" %}');
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
-
-    .jumbotron h5,
-    h3 {
-      text-align: center;
-    }
-
-
-    .alert {
-      margin: 0px;
-    }
-
-
-
-    .glow {
-      font-size: 50px;
-      color: white;
-      text-align: center;
-      -webkit-animation: glow 1s ease-in-out infinite alternate;
-      -moz-animation: glow 1s ease-in-out infinite alternate;
-      animation: glow 1s ease-in-out infinite alternate;
-    }
-
-    @-webkit-keyframes glow {
-      from {
-        text-shadow: 0 0 10px #eeeeee, 0 0 20px #000000, 0 0 30px #000000, 0 0 40px #000000, 0 0 50px #9554b3, 0 0 60px #9554b3, 0 0 70px #9554b3;
-      }
-
-      to {
-        text-shadow: 0 0 20px #eeeeee, 0 0 30px #fa2d2d, 0 0 40px #fa2d2d, 0 0 50px #fa2d2d, 0 0 60px #fa2d2d, 0 0 70px #fa2d2d, 0 0 80px #fa2d2d;
-      }
-    }
-  </style>
-</head>
-<br>
-<br>
-
-<div class="jumbotron" style="margin-bottom: 0px;margin-top: 0px;">
-  <br>
-  <h5 class="display-3 glow">Hospital Management System</h5>
-  <br><br><br><br><br>
-  <p>
-  <h3>Emergency ?</h3>
-
-  <p class="lead">
-    <a class="btn btn-danger btn-lg" href="/patientclick" role="button">Take Appointment Now!</a>
-  </p>
-  <br><br>
-</div>
-
-<br><br><br><br>
-
-{% include "hospital/admin_doctor_patient_card.html" %}
-<br><br><br>
-
-
-{% endblock content %}
+<section class="hero">
+  <div>
+    <h1>See the right doctor, at a time that suits you</h1>
+    <p>Register as a patient, choose a doctor and book a visit. You can follow your appointments and download your bill here.</p>
+    <a class="button" href="{% url 'patientsignup' %}">Register as a patient</a>
+    <a class="button quiet" href="{% url 'patientlogin' %}">Log in</a>
+  </div>
+  <img src="{% static 'images/back.jpg' %}" alt="A clinic reception with a doctor, a receptionist and two visitors" width="3000" height="2000" style="height:auto">
+</section>
+<h2>Working at the hospital?</h2>
+<ul class="grid">
+  <li class="panel"><a href="/doctorclick">For doctors</a><p>See your patients and appointments.</p></li>
+  <li class="panel"><a href="/adminclick">For administrators</a><p>Approve accounts, manage bookings and bills.</p></li>
+</ul>
+{% endblock %}

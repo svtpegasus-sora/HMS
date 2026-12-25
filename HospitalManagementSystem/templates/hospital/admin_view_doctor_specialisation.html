@@ -1,0 +1,19 @@
+{% extends 'hospital/admin_base.html' %}
+{% block title %}Doctors by department – Hospital Management{% endblock %}
+{% block content %}
+<h1>Doctors by department</h1>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Department</th><th>Name</th><th>Phone</th></tr></thead>
+  <tbody>
+  {% for x in doctors %}
+  <tr>
+    <td data-label="Department">{{ x.department }}</td>
+    <td data-label="Name">{{ x.get_name }}</td>
+    <td data-label="Phone">{{ x.mobile }}</td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="3">No doctors yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% include 'hospital/pagination.html' with page=doctors %}
+{% endblock %}

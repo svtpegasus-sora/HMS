@@ -1,56 +1,20 @@
 {% extends 'hospital/patient_base.html' %}
+{% block title %}Your appointments – Hospital Management{% endblock %}
 {% block content %}
-
-<head>
-  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h6 class="panel-title">Your Appointments</h6>
-    </div>
-    <table class="table table-hover" id="dev-table">
-      <thead>
-        <tr>
-          <th>Doctor Name</th>
-          <th>Description</th>
-          <th>Date</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      {% for a in appointments %}
-      <tr>
-        <td> {{a.doctorName}}</td>
-        <td>{{a.description}}</td>
-        <td>{{a.appointmentDate}} {{a.appointmentTime|time:'H:i'}}</td>
-        {%if a.status%}
-        <td> <span class="label label-primary">Confirmed</span></td>
-        {% else %}
-        <td> <span class="label label-success">Pending</span></td>
-        {% endif %}
-      </tr>
-      {% endfor %}
-    </table>
-    {% include 'hospital/pagination.html' with page=appointments %}
-  </div>
-</div>
-
-
-{% endblock content %}
+<div class="title"><h1>Your appointments</h1><a class="button" href="{% url 'patient-book-appointment' %}">Book an appointment</a></div>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Visit</th><th>Doctor</th><th>Description</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for x in appointments %}
+  <tr>
+    <td data-label="Visit">{{ x.appointmentDate|date:"d M Y" }}{% if x.appointmentTime %}, {{ x.appointmentTime|time:"H:i" }}{% endif %}</td>
+    <td data-label="Doctor">{{ x.doctorName }}</td>
+    <td data-label="Description">{{ x.description }}</td>
+    <td data-label="Status"><span>{% include 'hospital/status.html' with ok=x.status yes='Confirmed' %}</span></td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="4">You have no appointments yet. Book your first visit.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% include 'hospital/pagination.html' with page=appointments %}
+{% endblock %}

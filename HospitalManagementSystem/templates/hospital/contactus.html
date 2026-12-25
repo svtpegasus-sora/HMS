@@ -1,37 +1,11 @@
-<!DOCTYPE html>
-{% load static %}
-<html lang="en" dir="ltr">
-
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <title>HMS - Django</title>
-
-
-</head>
-
-<body>
-
-  {% include "hospital/navbar.html" %}
-  <br><br>
-
-  <center>
-    <h3 class='alert alert-success'>Send Us Your Valuable Feedback !</h3>
-
-    <form method="POST">
-      <!-- Very Important csrf Token -->
-      {% csrf_token %}
-      <div class="form-group">
-        <p>
-        <h3>{{ form.as_p }}</h3>
-        </p>
-        <br>
-        <input type="submit" value="Send Message" class='btn btn-primary btn-lg'>
-      </div>
-    </form>
-  </center>
-  {% include "hospital/footer.html" %}
-</body>
-
-
-</html>
+{% extends 'base.html' %}
+{% block title %}Contact – Hospital Management{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Contact us</h1>
+<form method="post" class="panel form">
+  {% csrf_token %}
+  {{ form }}
+  <button class="button">Send message</button>
+</form>
+{% endblock %}

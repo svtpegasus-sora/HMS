@@ -1,39 +1,27 @@
 {% extends 'hospital/doctor_base.html' %}
-{% load static %}
+{% block title %}Dashboard – Hospital Management{% endblock %}
 {% block content %}
-{%include 'hospital/doctor_dashboard_cards.html'%}
-<br><br><br><br>
-<div class="container">
-  <div class="row">
-    <div class="panel panel-primary" style="margin-left:2%;">
-      <div class="panel-heading" style="text-align:center;">
-        <h6 class="panel-title">Recent Appointments For You</h6>
-      </div>
-      <table class="table table-hover table-striped" id="dev-table">
-        <thead class="thead-dark">
-          <tr>
-            <th>Patient Name</th>
-            <th>Picture</th>
-            <th>Description</th>
-            <th>Contact</th>
-            <th>Address</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        {% for a,p in appointments %}
-        <tr>
-          <td>{{a.patientName}}</td>
-          <td> {% if p %}<img src="{{ p.pic_url }}" alt="Profile Pic" height="40px" width="40px" />{% endif %}</td>
-          <td>{{a.description}}</td>
-          <td>{{p.mobile}}</td>
-          <td>{{p.address}}</td>
-          <td>{{a.appointmentDate}} {{a.appointmentTime|time:'H:i'}}</td>
-        </tr>
-        {% endfor %}
-      </table>
-    </div>
-  </div>
-</div>
-
-
-{% endblock content %}
+<h1>Dashboard</h1>
+<ul class="grid">
+  <li class="panel"><span class="stat">{{ appointmentcount }}</span> <a href="{% url 'doctor-view-appointment' %}">appointments</a></li>
+  <li class="panel"><span class="stat">{{ patientcount }}</span> <a href="{% url 'doctor-view-patient' %}">patients</a></li>
+  <li class="panel"><span class="stat">{{ patientdischarged }}</span> <a href="{% url 'doctor-view-discharge-patient' %}">discharged</a></li>
+</ul>
+<h2>Recent appointments</h2>
+<div class="scroll"><table class="cards">
+  <thead><tr><th>Photo</th><th>Patient</th><th>Visit</th><th>Description</th><th>Phone</th><th>Address</th></tr></thead>
+  <tbody>
+  {% for x, p in appointments %}
+  <tr>
+    <td data-label="Photo">{% if p %}<img class="photo" src="{{ p.pic_url }}" alt="">{% endif %}</td>
+    <td data-label="Patient">{{ x.patientName }}</td>
+    <td data-label="Visit">{{ x.appointmentDate|date:"d M Y" }}{% if x.appointmentTime %}, {{ x.appointmentTime|time:"H:i" }}{% endif %}</td>
+    <td data-label="Description">{{ x.description }}</td>
+    <td data-label="Phone">{{ p.mobile }}</td>
+    <td data-label="Address">{{ p.address }}</td>
+  </tr>
+  {% empty %}<tr><td class="empty" colspan="6">You have no appointments yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

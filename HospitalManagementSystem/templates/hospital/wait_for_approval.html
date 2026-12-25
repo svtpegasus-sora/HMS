@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Waiting for approval – Hospital Management{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Hello {{ request.user.first_name }}, your account is waiting for approval</h1>
+<p>An administrator is checking your details. Log in again later to see if it is ready.</p>
+{% endblock %}

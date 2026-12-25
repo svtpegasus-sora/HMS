@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ role }} log in – Hospital Management{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>{{ role }} log in</h1>
+<form method="post" class="panel form">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {{ form }}
+  <button class="button">Log in</button>
+</form>
+{% if signup %}<p>No account yet? <a href="{% url signup %}">Create one</a></p>{% endif %}
+{% endblock %}

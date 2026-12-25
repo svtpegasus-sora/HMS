@@ -1,0 +1,1 @@
+<form method="post" action="{{ url }}">{% csrf_token %}<button class="button {{ style }}" aria-label="{{ label }} {{ who }}"{% if confirm %} data-confirm="{{ label }} {{ who }}? This cannot be undone."{% endif %}>{{ label }}</button></form>
