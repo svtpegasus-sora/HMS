@@ -71,7 +71,7 @@
         </div>
 
         <div class="form-content">
-        {% include 'hospital/form_errors.html' with form=userForm %}{% include 'hospital/form_errors.html' with form=patientForm %}
+        {% include 'hospital/form_errors.html' with form=userForm %}{% include 'hospital/form_errors.html' with form=profileForm %}
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
@@ -81,13 +81,13 @@
                 {% render_field userForm.username class="form-control" placeholder="Username" %}
               </div>
               <div class="form-group">
-                {% render_field patientForm.address class="form-control" placeholder="Address" %}
+                {% render_field profileForm.address class="form-control" placeholder="Address" %}
               </div>
               <div class="form-group">
-                {% render_field patientForm.symptoms class="form-control" placeholder="Symptoms" %}
+                {% render_field profileForm.symptoms class="form-control" placeholder="Symptoms" %}
               </div>
               <div class="form-group">
-                {% render_field patientForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" %}
+                {% render_field profileForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" %}
               </div>
             </div>
             <div class="col-md-6">
@@ -98,10 +98,10 @@
                 {% render_field userForm.password class="form-control" placeholder="Password" %}
               </div>
               <div class="form-group">
-                {% render_field patientForm.mobile class="form-control" placeholder="Contact Number" %}
+                {% render_field profileForm.mobile class="form-control" placeholder="Contact Number" %}
               </div>
               <div class="form-group">
-                {% render_field patientForm.assignedDoctorId class="form-control" placeholder="Doctor" %}
+                {% render_field profileForm.assignedDoctorId class="form-control" placeholder="Doctor" %}
               </div>
 
             </div>
